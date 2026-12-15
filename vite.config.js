@@ -1,11 +1,14 @@
+import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vitest/config';
 
-/** @type {import('vite').UserConfig} */
-const config = {
-	plugins: [sveltekit()],
+export default defineConfig({
+	plugins: [
+		sveltekit({
+			adapter: adapter()
+		})
+	],
 	test: {
 		include: ['src/**/*.{test,spec}.{js,ts}']
-	},
-};
-
-export default config;
+	}
+});

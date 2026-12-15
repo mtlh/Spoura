@@ -49,7 +49,7 @@ async function createSession(request: ServerLoadEvent<{name?: string | undefined
 
     let sessionid = [...Array(30)].map(() => Math.random().toString(36)[2]).join('');
     var token = jwt.sign({ sessionid: sessionid }, process.env.JWTSECRET!);
-    request.cookies.set("spouratesting", token)
+    request.cookies.set("spouratesting", token, { path: '/' })
     await prisma.session.create({data: { sessionString: sessionid }})
 
 }
