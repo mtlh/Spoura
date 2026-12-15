@@ -2,20 +2,20 @@
     import type { PageServerData } from './$types';
     export let data : PageServerData;
     const all = data.all;
-    $: filter_list = JSON.parse(all);
-    $: all_list = JSON.parse(all);
+    $: filter_list = JSON.parse(all ?? '[]');
+    $: all_list = JSON.parse(all ?? '[]');
     // @ts-ignore
     import AutoComplete from "simple-svelte-autocomplete";
-    import { page } from '$app/stores';
+    import { page } from '$app/state';
     import { goto } from '$app/navigation';
     let sort_arr = ["Latest", "Trending", "Price Low->High", "Price High->Low"] as const;
-    let sort_select: string | null = $page.url.searchParams.get('sort');
+    let sort_select: string | null = page.url.searchParams.get('sort');
     if (sort_select == null ){sort_select = "All";}
     let brand_arr = ["All", "Nike", "Adidas", "Puma", "Under Armour"] as const;
-    let brand_select: string | null = $page.url.searchParams.get('brand');
+    let brand_select: string | null = page.url.searchParams.get('brand');
     if (brand_select == null ){brand_select = "All";}
     let type_arr = ["All", "Mens", "Womens", "Kids"] as const;
-    let type_select: string | null = $page.url.searchParams.get('type');
+    let type_select: string | null = page.url.searchParams.get('type');
     if (type_select == null ){type_select = "All";}
     async function filterChange() {
         let showlist = [];
@@ -38,14 +38,12 @@
         }
         filter_list = filter_list;
 
-        let typecurrent: any = type_select;
-        $page.url.searchParams.set('type', typecurrent);
-        let sortcurrent: any = sort_select;
-        $page.url.searchParams.set('sort', sortcurrent);
-        let brandcurrent: any = brand_select;
-        $page.url.searchParams.set('brand', brandcurrent);
+        const params = new URLSearchParams(page.url.searchParams.toString());
+        params.set('type', type_select ?? 'All');
+        params.set('sort', sort_select ?? 'All');
+        params.set('brand', brand_select ?? 'All');
         try {
-            goto(`?${$page.url.searchParams.toString()}`);
+            goto(`?${params.toString()}`);
         } catch {}
     }
 </script>

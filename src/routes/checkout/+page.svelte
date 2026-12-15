@@ -100,7 +100,7 @@
                         countryCode: 'US',
                         },
                     }}
-                    onLoadPaymentData={paymentRequest => {
+                    onLoadPaymentData={(paymentRequest: any) => {
                         console.log('load payment data', paymentRequest);
                     }}
                 />
